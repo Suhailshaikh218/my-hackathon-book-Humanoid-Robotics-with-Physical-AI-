@@ -1,8 +1,8 @@
 {
-  "rootDirectory": "textbook",
+  "version": 2,
   "builds": [
     {
-      "src": "package.json",
+      "src": "textbook/package.json",
       "use": "@vercel/static-build",
       "config": {
         "distDir": "build"
@@ -11,8 +11,11 @@
   ],
   "routes": [
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "src": "/[^.]+",
+      "dest": "/",
+      "headers": {
+        "cache-control": "max-age=31536000"
+      }
     }
   ]
 }
