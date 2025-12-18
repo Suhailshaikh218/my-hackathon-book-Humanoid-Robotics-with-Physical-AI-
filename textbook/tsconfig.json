@@ -1,0 +1,14 @@
+{
+  // This file is not used in compilation. It is here just for a nice editor experience.
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    // baseUrl is deprecated, so we silence the warning
+    "ignoreDeprecations": "6.0",
+
+    // Replace baseUrl with paths (future-safe)
+    "paths": {
+      "*": ["./*"]
+    }
+  },
+  "exclude": [".docusaurus", "build"]
+}
