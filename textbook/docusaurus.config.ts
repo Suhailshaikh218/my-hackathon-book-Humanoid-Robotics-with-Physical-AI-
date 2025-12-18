@@ -15,15 +15,15 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
+  url: 'https://Suhailshaikh218.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/my-hackathon-book-Humanoid-Robotics-with-Physical-AI-/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'your-organization', // Usually your GitHub org/user name.
-  projectName: 'book-humanoid-robotics', // Usually your repo name.
+  organizationName: 'Suhailshaikh218', // Usually your GitHub org/user name.
+  projectName: 'my-hackathon-book-Humanoid-Robotics-with-Physical-AI-', // Usually your repo name.
 
   onBrokenLinks: 'throw',
 
@@ -34,6 +34,9 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
+
+  // GitHub Pages deployment settings
+  trailingSlash: false,
 
   presets: [
     [
