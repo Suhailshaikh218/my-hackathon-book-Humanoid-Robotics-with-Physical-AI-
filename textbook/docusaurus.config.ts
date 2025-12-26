@@ -15,15 +15,12 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://Suhailshaikh218.github.io',
+  url: 'https://your-docusaurus-project.vercel.app', // Your Vercel deployment URL
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/my-hackathon-book-Humanoid-Robotics-with-Physical-AI-/',
+  baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'Suhailshaikh218', // Usually your GitHub org/user name.
-  projectName: 'my-hackathon-book-Humanoid-Robotics-with-Physical-AI-', // Usually your repo name.
+  // Vercel deployment config (replaces GitHub Pages config)
+  // organizationName and projectName are not needed for Vercel deployment
 
   onBrokenLinks: 'throw',
 
@@ -44,10 +41,8 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/your-organization/book-humanoid-robotics/edit/main/textbook/',
+          // editUrl: 'https://github.com/your-organization/book-humanoid-robotics/edit/main/textbook/',
         },
         blog: {
           showReadingTime: true,
@@ -55,10 +50,8 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/your-organization/book-humanoid-robotics/edit/main/textbook/',
+          // editUrl: 'https://github.com/your-organization/book-humanoid-robotics/edit/main/textbook/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -96,7 +89,7 @@ const config: Config = {
         },
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://github.com/your-username/your-repo-name', // Update with your actual GitHub repo
           label: 'GitHub',
           position: 'right',
         },

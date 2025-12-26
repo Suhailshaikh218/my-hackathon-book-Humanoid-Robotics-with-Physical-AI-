@@ -26,8 +26,7 @@ const RAGChatbot = () => {
     setIsLoading(true);
 
     try {
-      // In a real implementation, this would call your backend API
-      // For demo purposes, we'll simulate the response
+      // Try to call the backend API
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -39,23 +38,18 @@ const RAGChatbot = () => {
       });
 
       if (!response.ok) {
-        // Simulate a response for the demo
-        setTimeout(() => {
-          setMessages(prev => [...prev, {
-            role: 'assistant',
-            content: `I understand you're asking about "${input}". In a live implementation, I would use RAG to find the most relevant information from the textbook and provide you with an accurate answer based on the content. For now, I recommend checking the relevant chapters in the textbook.`
-          }]);
-          setIsLoading(false);
-        }, 1000);
-        return;
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
       setMessages(prev => [...prev, { role: 'assistant', content: data.response }]);
     } catch (error) {
+      console.error('Error in chat:', error);
+      // Provide a helpful message to the user
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: 'Sorry, I encountered an error processing your request. In a full implementation, this would connect to the RAG backend API.'
+        content: `I'm having trouble connecting to the AI backend. This could be because: 1) The backend is still starting up, 2) Environment variables aren't set, or 3) You're in a local development environment without the full backend running. For now, I can't provide textbook-specific answers, but you can check the relevant chapters in the textbook.`
       }]);
     } finally {
       setIsLoading(false);

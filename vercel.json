@@ -7,15 +7,20 @@
       "config": {
         "distDir": "build"
       }
+    },
+    {
+      "src": "backend/api-simple.py",
+      "use": "@vercel/python"
     }
   ],
   "routes": [
     {
-      "src": "/[^.]+",
-      "dest": "/",
-      "headers": {
-        "cache-control": "max-age=31536000"
-      }
+      "src": "/api/(.*)",
+      "dest": "/backend/api-simple.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/"
     }
   ]
 }
